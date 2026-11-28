@@ -70,10 +70,24 @@ def free_starts(busy, start, end, step, grid=30):
     return out
 
 
-def ebusy_free_slots(club, now):
+def club_days(club, now):
+    """The days this club is checked: today plus `days_ahead` days."""
+    return [now.date() + timedelta(days=i) for i in range(int(club.get("days_ahead", 5)) + 1)]
+
+
+def sheet_day(dt):
+    """The booking-sheet day of a slot: slots from 00:00 to 01:59 belong to the day before."""
+    return (dt - timedelta(hours=2)).date() if dt.hour < 2 else dt.date()
+
+
+def week_offset(dt, now):
+    """0 = this week (Mon–Sun, Berlin), 1 = next week, ..."""
+    d, t = sheet_day(dt), now.date()
+    return ((d - timedelta(days=d.weekday())) - (t - timedelta(days=t.weekday()))).days // 7
+
+
+def ebusy_free_slots(club, now, days):
     courts = ebusy_courts(club)
-    today = now.date()
-    days = [today + timedelta(days=i) for i in range(int(club.get("days_ahead", 5)) + 1)]
     busy, fetched = {}, set()  # (date, court) -> [(start, end)] in minutes
     for d in days:
         if d in fetched:
@@ -115,10 +129,8 @@ def gotcourts_booking_url(club, day=None):
     return f"https://apps.gotcourts.com/newplayer/club/{club['club_id']}"
 
 
-def gotcourts_free_slots(club, now):
+def gotcourts_free_slots(club, now, days):
     sport = club.get("sport", "tennis")
-    today = now.date()
-    days = [today + timedelta(days=i) for i in range(int(club.get("days_ahead", 7)) + 1)]
     courts, slots = {}, []
     for d in days:
         day_ts = int(datetime.combine(d, datetime.min.time(), TZ).timestamp())
@@ -167,8 +179,11 @@ def apply_filters(club, slots):
     return [s for s in slots if not courts or s["court"] in courts]
 
 
-def wants_alert(cfg, s):
-    """Does this slot's start time fall in the alert times? No ranges = any time."""
+def wants_alert(cfg, s, now):
+    """Is this slot in the alert weeks and alert times? Not set = every week / any time."""
+    weeks = cfg.get("alert_weeks")
+    if weeks is not None and week_offset(s["start"], now) not in weeks:
+        return False
     times = cfg.get("alert_times") or {}
     windows = times.get("weekends" if s["start"].weekday() >= 5 else "weekdays") or []
     return not windows or in_windows(s["start"].hour * 60 + s["start"].minute, windows)
@@ -248,7 +263,12 @@ def main():
     ap.add_argument("--state", default="state.json")
     ap.add_argument("--slots", default="slots.json")
     ap.add_argument("--dry-run", action="store_true", help="print instead of notifying; write nothing")
+    ap.add_argument("--from", dest="scope_from", help="quick check: first day (YYYY-MM-DD)")
+    ap.add_argument("--to", dest="scope_to", help="quick check: last day (YYYY-MM-DD)")
+    ap.add_argument("--club", dest="scope_club", help="quick check: only this club")
     args = ap.parse_args()
+    if args.scope_from or args.scope_to or args.scope_club:
+        return quick_check(args)
 
     cfg = json.loads(Path(args.config).read_text())
     now = datetime.now(TZ)
@@ -260,7 +280,7 @@ def main():
         if not club.get("enabled", True):
             continue
         try:
-            slots, courts = ADAPTERS[club["type"]](club, now)
+            slots, courts = ADAPTERS[club["type"]](club, now, club_days(club, now))
             current += apply_filters(club, slots)
             club_info[club["name"]] = {"courts": courts, "booking_url": BOOKING_URLS[club["type"]](club),
                                        "days_ahead": club.get("days_ahead")}
@@ -272,7 +292,7 @@ def main():
     cur_keys = {key(s) for s in current}
     new = [s for s in current if seen is None or key(s) not in seen]
     new_keys = {key(s) for s in new}
-    alerts = [s for s in new if wants_alert(cfg, s)]
+    alerts = [s for s in new if wants_alert(cfg, s, now)]
     paused = cfg.get("paused", False)
 
     if args.dry_run:
@@ -280,16 +300,7 @@ def main():
         return
 
     # Write what the app shows first, so it is up to date even if notifying fails
-    Path(args.slots).write_text(json.dumps({
-        "checked": now.isoformat(timespec="seconds"),
-        "paused": paused,
-        "errors": errors,
-        "clubs": club_info,
-        "free": [{"club": s["club"], "court": s["court"], "start": s["start"].isoformat(timespec="minutes"),
-                  "minutes": s["minutes"], "url": s["url"], "new": key(s) in new_keys,
-                  "alert": wants_alert(cfg, s)}
-                 for s in sorted(current, key=lambda s: (s["start"], s["club"], s["court"]))],
-    }, ensure_ascii=False, indent=1) + "\n")
+    write_slots(args.slots, cfg, now, now, paused, errors, club_info, current, new_keys)
 
 
     if alerts and not paused:
@@ -303,6 +314,72 @@ def main():
     failed = {e.split(":")[0] for e in errors}
     keep = {k for k in (seen or set()) if k.split("|")[0] in failed}
     state_path.write_text(json.dumps({"checked": now.isoformat(), "free": sorted(cur_keys | keep)}, indent=1) + "\n")
+
+def write_slots(path, cfg, now, checked, paused, errors, club_info, free, new_keys):
+    Path(path).write_text(json.dumps({
+        "checked": checked.isoformat(timespec="seconds"),
+        "updated": now.isoformat(timespec="seconds"),
+        "paused": paused,
+        "errors": errors,
+        "clubs": club_info,
+        "free": [{"club": s["club"], "court": s["court"], "start": s["start"].isoformat(timespec="minutes"),
+                  "minutes": s["minutes"], "url": s["url"], "new": key(s) in new_keys,
+                  "alert": wants_alert(cfg, s, now)}
+                 for s in sorted(free, key=lambda s: (s["start"], s["club"], s["court"]))],
+    }, ensure_ascii=False, indent=1) + "\n")
+
+
+def quick_check(args):
+    """Re-check only some days (and maybe one club) and update slots.json.
+
+    No notifications and no change to state.json, so slots found here still
+    notify at the next regular check, as usual.
+    """
+    cfg = json.loads(Path(args.config).read_text())
+    now = datetime.now(TZ)
+    first = datetime.strptime(args.scope_from, "%Y-%m-%d").date() if args.scope_from else now.date()
+    last = datetime.strptime(args.scope_to, "%Y-%m-%d").date() if args.scope_to else date_max(cfg, now)
+    seen = set(json.loads(Path(args.state).read_text())["free"]) if Path(args.state).exists() else set()
+    old = json.loads(Path(args.slots).read_text()) if Path(args.slots).exists() else {}
+
+    fresh, errors, scanned, club_info = [], [], {}, dict(old.get("clubs") or {})
+    for club in cfg["clubs"]:
+        if not club.get("enabled", True) or (args.scope_club and club["name"] != args.scope_club):
+            continue
+        days = [d for d in club_days(club, now) if first <= d <= last]
+        if not days:
+            continue
+        scanned[club["name"]] = set(days)
+        try:
+            slots, courts = ADAPTERS[club["type"]](club, now, days)
+            fresh += apply_filters(club, slots)
+            club_info[club["name"]] = {"courts": courts, "booking_url": BOOKING_URLS[club["type"]](club),
+                                       "days_ahead": club.get("days_ahead")}
+        except Exception as e:
+            errors.append(f"{club['name']}: {e}")
+            scanned.pop(club["name"])  # keep the old results for a club that failed
+
+    enabled = {c["name"] for c in cfg["clubs"] if c.get("enabled", True)}
+    kept = []
+    for o in old.get("free", []):
+        start = datetime.fromisoformat(o["start"])
+        if start <= now or o["club"] not in enabled or sheet_day(start) in scanned.get(o["club"], ()):
+            continue
+        kept.append({**o, "start": start})
+    merged = kept + fresh
+    new_keys = {key(s) for s in merged if key(s) not in seen}
+    checked = datetime.fromisoformat(old["checked"]) if old.get("checked") else now
+    write_slots(args.slots, cfg, now, checked, cfg.get("paused", False), errors or old.get("errors", []),
+                club_info, merged, new_keys)
+    in_scope = [s for s in fresh if key(s) in new_keys]
+    print(f"quick check {first}..{last} {sorted(scanned)}: {len(fresh)} free, {len(in_scope)} new (no notification)")
+    if errors:
+        print("ERRORS:\n" + "\n".join(errors), file=sys.stderr)
+
+
+def date_max(cfg, now):
+    return max((d for c in cfg["clubs"] for d in club_days(c, now)), default=now.date())
+
 
 if __name__ == "__main__":
     main()

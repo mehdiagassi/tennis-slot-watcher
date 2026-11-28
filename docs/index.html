@@ -336,6 +336,13 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     const a = new Date(w + "T00:00:00Z"), b = new Date(a.getTime() + 6 * 864e5);
     return a.getUTCMonth() === b.getUTCMonth() ? `${a.getUTCDate()}–${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]}` : `${a.getUTCDate()} ${MONTHS[a.getUTCMonth()]}–${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]}`;
   }
+  const berlinToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+  const addDays = (dk, n) => new Date(Date.parse(dk + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+  function weekName(w) {
+    const i = Math.round((Date.parse(w) - Date.parse(weekOf(berlinToday()))) / 6048e5);
+    return i === 0 ? "This week" : i === 1 ? "Next week" : weekRange(w);
+  }
+  const weekPhrase = (w) => { const n = weekName(w); return n.includes("week") ? n.toLowerCase() : "in " + n; };
   const parseLocal = (iso) => {
     const [d, t] = iso.split("T"); const [y, m, dd] = d.split("-").map(Number); const [hh, mm] = t.slice(0, 5).split(":").map(Number);
     return { y, m, d: dd, hh, mm, dateKey: d, dow: new Date(Date.UTC(y, m - 1, dd)).getUTCDay() };
@@ -364,10 +371,29 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   $("toast").addEventListener("click", () => { $("toast").hidden = true; });
 
   // Toast after a check: one short line.
-  function checkSummary(ok) {
+  function checkSummary(ok, scope, before) {
     if (!ok) return toast("Check failed · showing last results");
-    const n = (S.slots?.free || []).filter(s => s.new).length;
-    toast(n ? `${n} new slot${n === 1 ? "" : "s"} found` : "No new slots");
+    if (!scope) {
+      const n = (S.slots?.free || []).filter(s => s.new).length;
+      return toast(n ? `${n} new slot${n === 1 ? "" : "s"} found` : "No new slots");
+    }
+    // quick check: slots in the checked week/filter that weren't on screen before
+    const n = (S.slots?.free || []).filter(s => inScope(s, scope) && !before.has(slotKey(s))).length;
+    toast(n ? `${n} new slot${n === 1 ? "" : "s"} ${weekPhrase(scope.week)}` : `No new slots ${weekPhrase(scope.week)}`);
+  }
+  const slotKey = (s) => `${s.club}|${s.court}|${s.start}`;
+  function inScope(s, sc) {
+    const dk = sheetDay(parseLocal(s.start)).dk;
+    return dk >= sc.from && dk <= sc.to && (!sc.club || s.club === sc.club) && matchesFilter(s);
+  }
+  // What Check looks at: the selected week, narrowed by a club or Weekend filter.
+  function currentScope() {
+    const today = berlinToday(), week = S.week || weekOf(today);
+    let from = week, to = addDays(week, 6);
+    if (S.filter === "weekend") from = addDays(week, 5);
+    if (from < today) from = today;
+    const club = S.filter.startsWith("club:") ? S.filter.slice(5) : "";
+    return { week, from, to, club };
   }
 
   function setStatus(txt) { $("status").textContent = txt; }
@@ -390,20 +416,7 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     renderSettings();
   }
 
-  function renderSlots() {
-    const free = S.slots?.free || [];
-    const clubs = [...new Set(free.map(s => s.club))];
-    const surfaces = [...new Set(free.map(s => surfaceOf(s.club, s.court).label).filter(Boolean))];
-    // filters
-    const hasAlertTimes = ["weekdays", "weekends"].some(k => (S.config?.alert_times?.[k] || []).length);
-    const opts = [["all", "All"], ...(hasAlertTimes ? [["alert", "My alert times"]] : []), ["after16", "After 16:00"], ["evening", "After 17:00"], ["weekend", "Weekend"], ...surfaces.map(s => ["sfc:" + s, s]), ...(clubs.length > 1 ? clubs.map(c => ["club:" + c, c]) : [])];
-    if (!opts.some(o => o[0] === S.filter)) S.filter = "all";
-    $("filterChips").replaceChildren(...opts.map(([k, label]) => el("button", {
-      class: "chip", "aria-pressed": String(S.filter === k),
-      onclick: () => { S.filter = k; store.set("cw.filter", k); renderSlots(); },
-    }, label)));
-
-    const shown = free.filter(s => {
+  function matchesFilter(s) {
       const p = parseLocal(s.start);
       if (S.filter === "alert") return s.alert !== false;
       if (S.filter === "after16") return p.hh >= 16 || p.hh < 2;
@@ -412,7 +425,22 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
       if (S.filter.startsWith("sfc:")) return surfaceOf(s.club, s.court).label === S.filter.slice(4);
       if (S.filter.startsWith("club:")) return s.club === S.filter.slice(5);
       return true;
-    });
+  }
+
+  function renderSlots() {
+    const free = S.slots?.free || [];
+    const clubs = [...new Set(free.map(s => s.club))];
+    const surfaces = [...new Set(free.map(s => surfaceOf(s.club, s.court).label).filter(Boolean))];
+    // filters
+    const hasAlertTimes = ["weekdays", "weekends"].some(k => (S.config?.alert_times?.[k] || []).length) || Array.isArray(S.config?.alert_weeks);
+    const opts = [["all", "All"], ...(hasAlertTimes ? [["alert", "My alerts"]] : []), ["after16", "After 16:00"], ["evening", "After 17:00"], ["weekend", "Weekend"], ...surfaces.map(s => ["sfc:" + s, s]), ...(clubs.length > 1 ? clubs.map(c => ["club:" + c, c]) : [])];
+    if (!opts.some(o => o[0] === S.filter)) S.filter = "all";
+    $("filterChips").replaceChildren(...opts.map(([k, label]) => el("button", {
+      class: "chip", "aria-pressed": String(S.filter === k),
+      onclick: () => { S.filter = k; store.set("cw.filter", k); renderSlots(); },
+    }, label)));
+
+    const shown = free.filter(matchesFilter);
     // weeks (Mon–Sun, Berlin), from this week to the last week with data
     const todayKey = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
     const thisWeek = weekOf(todayKey);
@@ -421,7 +449,6 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     if (!weeks.includes(S.week)) S.week = thisWeek;
     const stats = new Map(weeks.map(w => [w, { n: 0, fresh: 0 }]));
     for (const s of shown) { const st = stats.get(wk(s)); if (st) { st.n++; if (s.new) st.fresh++; } }
-    const weekName = (w) => { const i = Math.round((Date.parse(w) - Date.parse(thisWeek)) / 6048e5); return i === 0 ? "This week" : i === 1 ? "Next week" : weekRange(w); };
     $("weekTabs").replaceChildren(...weeks.map(w => {
       const st = stats.get(w);
       return el("button", {
@@ -433,9 +460,8 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     }));
     requestAnimationFrame(() => document.querySelector('.week[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" }));
     const inWeek = shown.filter(s => wk(s) === S.week);
-    const wn = weekName(S.week);
     $("freeCount").textContent = inWeek.length;
-    $("freeLbl").textContent = `free slot${inWeek.length === 1 ? "" : "s"} ${wn.includes("week") ? wn.toLowerCase() : "in " + wn}`;
+    $("freeLbl").textContent = `free slot${inWeek.length === 1 ? "" : "s"} ${weekPhrase(S.week)}`;
 
     const notes = [];
     if (S.config?.paused) notes.push(el("div", { class: "notice" }, el("b", {}, "Alerts paused. "), "Checks still run, but you won't get notifications. Turn them back on in Settings."));
@@ -450,7 +476,7 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
       const other = weeks.find(w => w !== S.week && stats.get(w).n);
       $("days").replaceChildren(el("div", { class: "empty" }, el("h3", {}, "Nothing free"),
         !free.length ? "Every court is booked in your time window. You'll get a notification when one opens up."
-        : other ? `No free slots ${wn.includes("week") ? wn.toLowerCase() : "in " + wn}${S.filter !== "all" ? " for this filter" : ""}. ${weekName(other)} has ${stats.get(other).n}.`
+        : other ? `No free slots ${weekPhrase(S.week)}${S.filter !== "all" ? " for this filter" : ""}. ${weekName(other)} has ${stats.get(other).n}.`
         : "No free slots match this filter."));
       return;
     }
@@ -519,6 +545,27 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
       el("button", { class: "link", onclick: () => { list.push(key.startsWith("weekend") ? "09:00-14:00" : "18:00-22:00"); afterEdit(); } }, "+ Add time range"));
   }
 
+  // Which weeks send notifications. alert_weeks missing = every week.
+  function weeksEditor(c) {
+    const today = berlinToday(), thisWeek = weekOf(today);
+    const maxDays = Math.max(0, ...c.clubs.filter(x => x.enabled !== false).map(x => x.days_ahead ?? 5));
+    const n = Math.max(4, Math.round((Date.parse(weekOf(addDays(today, maxDays))) - Date.parse(thisWeek)) / 6048e5) + 1);
+    const all = [...Array(n).keys()];
+    const on = new Set(Array.isArray(c.alert_weeks) ? c.alert_weeks : all);
+    const label = (i) => i === 0 ? "This week" : i === 1 ? "Next week" : `Week ${i + 1}`;
+    return el("div", { class: "field" },
+      el("div", { class: "lab" }, el("span", {}, "Weeks", el("div", { class: "hint" }, on.size === n ? "Every week" : "Only alert me for slots in these weeks"))),
+      el("div", { class: "chips", style: "flex-wrap:wrap;margin:0;padding:0" }, all.map(i => el("button", {
+        class: "chip", "aria-pressed": String(on.has(i)), title: weekRange(addDays(thisWeek, 7 * i)),
+        onclick: () => {
+          const next = new Set(on); next.has(i) ? next.delete(i) : next.add(i);
+          if (!next.size) { toast("Keep at least one week, or turn off Send alerts"); return; }
+          if (next.size === n) delete c.alert_weeks; else c.alert_weeks = [...next].sort((a, b) => a - b);
+          afterEdit();
+        },
+      }, label(i), el("span", { class: "sfc", style: "opacity:.7;font-size:11.5px" }, " · " + weekRange(addDays(thisWeek, 7 * i)))))));
+  }
+
   function renderSettings() {
     const c = S.draft; if (!c) return;
     const wrap = $("settingsWrap");
@@ -528,9 +575,10 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     parts.push(el("div", { class: "card" },
       el("header", {}, el("h3", {}, "Notifications")),
       toggleField("pausedT", "Send alerts", "Push a notification when a slot opens up", !c.paused, (v) => { c.paused = !v; afterEdit(); }),
-      el("div", { class: "field" }, el("div", { class: "hint" }, "Only alert me when the free slot starts in these times. The slot list still shows every free slot.")),
+      el("div", { class: "field" }, el("div", { class: "hint" }, "Only alert me for free slots in these times and weeks. The slot list still shows every free slot.")),
       rangeEditor(c.alert_times || (c.alert_times = { weekdays: [], weekends: [] }), "weekdays", "alert", "Weekdays", "Mon–Fri"),
-      rangeEditor(c.alert_times, "weekends", "alert", "Weekends", "Sat–Sun")));
+      rangeEditor(c.alert_times, "weekends", "alert", "Weekends", "Sat–Sun"),
+      weeksEditor(c)));
 
     c.clubs.forEach((club, idx) => {
       const info = S.slots?.clubs?.[club.name];
@@ -640,8 +688,9 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   }
 
   // Spin until the GitHub check started after `since` has finished, then load its results.
-  async function waitForCheck(since) {
+  async function waitForCheck(since, scope = null) {
     const me = ++waiting;
+    const before = new Set((S.slots?.free || []).map(slotKey));
     setChecking(true);
     const started = Date.now();
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -656,7 +705,7 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
         } catch (e) { if (e.status === 401) throw e; }
         if (run && run.status === "completed") {
           await loadAll();
-          checkSummary(run.conclusion === "success");
+          checkSummary(run.conclusion === "success", scope, before);
           return;
         }
       }
@@ -671,10 +720,11 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
 
   async function checkNow() {
     const since = Date.now();
+    const scope = currentScope();
     setChecking(true);
     try {
-      await gh("/actions/workflows/check.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) });
-      waitForCheck(since);
+      await gh("/actions/workflows/check.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { from: scope.from, to: scope.to, club: scope.club } }) });
+      waitForCheck(since, scope);
     } catch (e) {
       setChecking(false);
       toast(e.status === 403 || e.status === 404 ? "Can't start a check: the token needs Actions read and write." : `Couldn't start a check: ${e.message}`);

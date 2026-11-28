@@ -3,7 +3,20 @@ name: Check tennis slots
 on:
   schedule:
     - cron: "*/30 * * * *"   # every 30 minutes (GitHub may delay runs a few minutes)
-  workflow_dispatch: {}       # "Check now" button in the app / Actions tab
+  workflow_dispatch:          # Check button in the app / cron-job.org / Actions tab
+    inputs:
+      from:
+        description: "Quick check: first day (YYYY-MM-DD). Empty = full check."
+        required: false
+        default: ""
+      to:
+        description: "Quick check: last day (YYYY-MM-DD)"
+        required: false
+        default: ""
+      club:
+        description: "Quick check: only this club"
+        required: false
+        default: ""
   push:
     paths: ["config.json"]    # re-check right after settings change in the app
 
@@ -29,7 +42,15 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-        run: python check_slots.py
+          SCOPE_FROM: ${{ inputs.from }}
+          SCOPE_TO: ${{ inputs.to }}
+          SCOPE_CLUB: ${{ inputs.club }}
+        run: |
+          args=()
+          [ -n "$SCOPE_FROM" ] && args+=(--from "$SCOPE_FROM")
+          [ -n "$SCOPE_TO" ] && args+=(--to "$SCOPE_TO")
+          [ -n "$SCOPE_CLUB" ] && args+=(--club "$SCOPE_CLUB")
+          python check_slots.py "${args[@]}"
       - name: Save results
         if: always()
         run: |
