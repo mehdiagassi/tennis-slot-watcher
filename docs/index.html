@@ -67,7 +67,7 @@ header.top .wrap { display: flex; align-items: center; gap: 12px; padding-block:
 .iconbtn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .iconbtn:disabled { opacity: .55; }
 .spin svg, .spin .ic { animation: spin .9s linear infinite; }
-#checkBtn.spin .ic svg { animation: none; }
+#checkBtn.spin .ic svg, .weekcheck.spin .ic svg { animation: none; }
 .ic { display: inline-flex; width: 17px; height: 17px; transform-origin: 50% 50%; will-change: transform; }
 #checkBtn:disabled { opacity: .85; }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -85,6 +85,10 @@ main .wrap { padding-block: 16px 24px; display: flex; flex-direction: column; ga
 .summary { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .summary .big { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: .9; font-variant-numeric: tabular-nums; }
 .summary .lbl { color: var(--muted); font-size: 14px; }
+.weekcheck { margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 999px; height: 34px; padding: 0 12px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.weekcheck svg { width: 16px; height: 16px; }
+.weekcheck .ic { width: 16px; height: 16px; }
+.weekcheck:disabled { opacity: .7; }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 500; }
@@ -223,7 +227,9 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   <section id="slotsView" hidden>
     <div class="wrap">
       <div class="weeks" id="weekTabs" role="tablist" aria-label="Week"></div>
-      <div class="summary"><span class="big" id="freeCount">–</span><span class="lbl" id="freeLbl">free slots</span></div>
+      <div class="summary"><span class="big" id="freeCount">–</span><span class="lbl" id="freeLbl">free slots</span>
+        <button class="weekcheck" id="weekCheckBtn" aria-label="Check only this week with the current filter"><span class="ic" id="weekCheckIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span><span id="weekCheckLabel">Check week</span></button>
+      </div>
       <div class="chips" id="filterChips" role="toolbar" aria-label="Filter"></div>
       <div id="notices"></div>
       <div id="days"></div>
@@ -679,19 +685,23 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   const SPINNER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg>';
   const SEARCH_ICON = $("checkIcon").innerHTML;
   let waiting = 0;  // id of the current wait, so a newer one replaces an older one
-  function setChecking(on) {
-    const btn = $("checkBtn");
-    btn.disabled = on;
-    btn.classList.toggle("spin", on);
-    $("checkIcon").innerHTML = on ? SPINNER : SEARCH_ICON;
-    $("checkLabel").textContent = on ? "Checking" : "Check";
+  const WEEK_ICON = $("weekCheckIcon").innerHTML;
+  // Spin the button that started the check; both stay disabled until it is done.
+  function setChecking(on, quick = false) {
+    $("checkBtn").disabled = $("weekCheckBtn").disabled = on;
+    $("checkBtn").classList.toggle("spin", on && !quick);
+    $("checkIcon").innerHTML = on && !quick ? SPINNER : SEARCH_ICON;
+    $("checkLabel").textContent = on && !quick ? "Checking" : "Check";
+    $("weekCheckBtn").classList.toggle("spin", on && quick);
+    $("weekCheckIcon").innerHTML = on && quick ? SPINNER : WEEK_ICON;
+    $("weekCheckLabel").textContent = on && quick ? "Checking" : "Check week";
   }
 
   // Spin until the GitHub check started after `since` has finished, then load its results.
   async function waitForCheck(since, scope = null) {
     const me = ++waiting;
     const before = new Set((S.slots?.free || []).map(slotKey));
-    setChecking(true);
+    setChecking(true, !!scope);
     const started = Date.now();
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     let run = null;
@@ -714,19 +724,22 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     } catch (e) {
       handleLoadError(e);
     } finally {
-      if (me === waiting) setChecking(false);
+      if (me === waiting) setChecking(false, !!scope);
     }
   }
 
-  async function checkNow() {
+  // Check: everything, all clubs and weeks, with notifications (as before).
+  // Check week: only the selected week and filter, no notifications.
+  async function checkNow(quick = false) {
     const since = Date.now();
-    const scope = currentScope();
-    setChecking(true);
+    const scope = quick ? currentScope() : null;
+    setChecking(true, quick);
     try {
-      await gh("/actions/workflows/check.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { from: scope.from, to: scope.to, club: scope.club } }) });
+      const body = { ref: "main", ...(scope ? { inputs: { from: scope.from, to: scope.to, club: scope.club } } : {}) };
+      await gh("/actions/workflows/check.yml/dispatches", { method: "POST", body: JSON.stringify(body) });
       waitForCheck(since, scope);
     } catch (e) {
-      setChecking(false);
+      setChecking(false, quick);
       toast(e.status === 403 || e.status === 404 ? "Can't start a check: the token needs Actions read and write." : `Couldn't start a check: ${e.message}`);
     }
   }
@@ -765,7 +778,8 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   $("connectBtn").addEventListener("click", connect);
   $("tokenIn").addEventListener("keydown", (e) => { if (e.key === "Enter") connect(); });
   $("refreshBtn").addEventListener("click", refresh);
-  $("checkBtn").addEventListener("click", checkNow);
+  $("checkBtn").addEventListener("click", () => checkNow(false));
+  $("weekCheckBtn").addEventListener("click", () => checkNow(true));
   $("saveBtn").addEventListener("click", save);
   $("discardBtn").addEventListener("click", () => { S.draft = clone(S.config); render(); });
   function showView(tab) { S.tab = tab; render(); window.scrollTo(0, 0); }
