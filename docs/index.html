@@ -89,6 +89,7 @@ main .wrap { padding-block: 16px 24px; display: flex; flex-direction: column; ga
 .weekcheck svg { width: 16px; height: 16px; }
 .weekcheck .ic { width: 16px; height: 16px; }
 .weekcheck:disabled { opacity: .7; }
+.weekcheck.idle-busy { opacity: .45; }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 500; }
@@ -466,6 +467,7 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
     }));
     requestAnimationFrame(() => document.querySelector('.week[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" }));
     const inWeek = shown.filter(s => wk(s) === S.week);
+    if (typeof updateWeekCheck === "function") updateWeekCheck();
     $("freeCount").textContent = inWeek.length;
     $("freeLbl").textContent = `free slot${inWeek.length === 1 ? "" : "s"} ${weekPhrase(S.week)}`;
 
@@ -682,26 +684,37 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   }
 
   // ---------- checking ----------
-  const SPINNER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg>';
-  const SEARCH_ICON = $("checkIcon").innerHTML;
+  var SPINNER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg>';
+  var SEARCH_ICON = $("checkIcon").innerHTML;
   let waiting = 0;  // id of the current wait, so a newer one replaces an older one
-  const WEEK_ICON = $("weekCheckIcon").innerHTML;
+  var WEEK_ICON = $("weekCheckIcon").innerHTML;
   // Spin the button that started the check; both stay disabled until it is done.
-  function setChecking(on, quick = false) {
-    $("checkBtn").disabled = $("weekCheckBtn").disabled = on;
+  var busy = null;  // null, or { quick, scope } while a check runs
+  function setChecking(on, quick = false, scope = null) {
+    busy = on ? { quick, scope } : null;
+    $("checkBtn").disabled = on;
     $("checkBtn").classList.toggle("spin", on && !quick);
     $("checkIcon").innerHTML = on && !quick ? SPINNER : SEARCH_ICON;
     $("checkLabel").textContent = on && !quick ? "Checking" : "Check";
-    $("weekCheckBtn").classList.toggle("spin", on && quick);
-    $("weekCheckIcon").innerHTML = on && quick ? SPINNER : WEEK_ICON;
-    $("weekCheckLabel").textContent = on && quick ? "Checking" : "Check week";
+    updateWeekCheck();
+  }
+  // The Check week button spins only on the week and filter being checked.
+  const scopeId = (sc) => sc && `${sc.week}|${S.filter}|${sc.club}`;
+  function updateWeekCheck() {
+    const here = !!busy?.quick && busy.scope.id === scopeId(currentScope());
+    const btn = $("weekCheckBtn");
+    btn.disabled = !!busy;
+    btn.classList.toggle("spin", here);
+    btn.classList.toggle("idle-busy", !!busy && !here);
+    $("weekCheckIcon").innerHTML = here ? SPINNER : WEEK_ICON;
+    $("weekCheckLabel").textContent = here ? "Checking" : "Check week";
   }
 
   // Spin until the GitHub check started after `since` has finished, then load its results.
   async function waitForCheck(since, scope = null) {
     const me = ++waiting;
     const before = new Set((S.slots?.free || []).map(slotKey));
-    setChecking(true, !!scope);
+    setChecking(true, !!scope, scope);
     const started = Date.now();
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     let run = null;
@@ -732,8 +745,8 @@ code { font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius
   // Check week: only the selected week and filter, no notifications.
   async function checkNow(quick = false) {
     const since = Date.now();
-    const scope = quick ? currentScope() : null;
-    setChecking(true, quick);
+    const scope = quick ? { ...currentScope(), id: scopeId(currentScope()) } : null;
+    setChecking(true, quick, scope);
     try {
       const body = { ref: "main", ...(scope ? { inputs: { from: scope.from, to: scope.to, club: scope.club } } : {}) };
       await gh("/actions/workflows/check.yml/dispatches", { method: "POST", body: JSON.stringify(body) });
