@@ -33,6 +33,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main               # latest results, not the commit from when the run was requested
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -56,8 +58,18 @@ jobs:
         run: |
           git config user.name "slot-watcher"
           git config user.email "slot-watcher@users.noreply.github.com"
-          for f in state.json slots.json; do [ -f "$f" ] && git add "$f"; done
-          git diff --cached --quiet && exit 0
-          git commit -m "Update slots [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          # Only the files this run changed (a week check leaves state.json alone)
+          changed=$(git status --porcelain -- state.json slots.json | awk '{print $2}')
+          [ -z "$changed" ] && exit 0
+          mkdir -p /tmp/out && cp $changed /tmp/out/
+          for i in 1 2 3 4; do
+            # Start from the newest main each time, then put this run's results on top
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/out/* .
+            git add $changed
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Update slots [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
           exit 1
