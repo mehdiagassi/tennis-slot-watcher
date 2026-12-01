@@ -1,8 +1,6 @@
 {
- "checked": "2026-12-01T07:30:46.940151+01:00",
+ "checked": "2026-12-01T08:00:55.486907+01:00",
  "free": [
-  "TiB 1848|Platz 1|2026-12-01T08:00:00+01:00",
-  "TiB 1848|Platz 1|2026-12-01T12:00:00+01:00",
   "TiB 1848|Platz 1|2026-12-02T13:00:00+01:00",
   "TiB 1848|Platz 1|2026-12-10T22:00:00+01:00",
   "TiB 1848|Platz 1|2026-12-17T22:00:00+01:00",
@@ -121,7 +119,6 @@
   "Treptower Teufel|Platz 12|2026-12-06T22:00:00+01:00",
   "Treptower Teufel|Platz 12|2026-12-06T23:00:00+01:00",
   "Treptower Teufel|Platz 12|2026-12-07T00:00:00+01:00",
-  "Treptower Teufel|Platz 13|2026-12-01T08:00:00+01:00",
   "Treptower Teufel|Platz 13|2026-12-01T12:00:00+01:00",
   "Treptower Teufel|Platz 13|2026-12-01T22:30:00+01:00",
   "Treptower Teufel|Platz 13|2026-12-01T23:30:00+01:00",
@@ -200,7 +197,6 @@
   "Treptower Teufel|Platz 1|2026-12-06T22:00:00+01:00",
   "Treptower Teufel|Platz 1|2026-12-06T23:00:00+01:00",
   "Treptower Teufel|Platz 1|2026-12-07T00:00:00+01:00",
-  "Treptower Teufel|Platz 2|2026-12-01T08:00:00+01:00",
   "Treptower Teufel|Platz 2|2026-12-01T10:00:00+01:00",
   "Treptower Teufel|Platz 2|2026-12-01T13:00:00+01:00",
   "Treptower Teufel|Platz 2|2026-12-01T14:00:00+01:00",
