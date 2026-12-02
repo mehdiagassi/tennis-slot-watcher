@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-02T00:38:58+01:00",
- "updated": "2026-12-02T00:38:58+01:00",
+ "checked": "2026-12-02T05:01:39+01:00",
+ "updated": "2026-12-02T05:01:39+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -1537,7 +1537,7 @@
    "start": "2026-12-07T06:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1546,7 +1546,7 @@
    "start": "2026-12-07T06:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1555,7 +1555,7 @@
    "start": "2026-12-07T06:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1564,7 +1564,7 @@
    "start": "2026-12-07T06:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1573,7 +1573,7 @@
    "start": "2026-12-07T06:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1582,7 +1582,7 @@
    "start": "2026-12-07T07:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1591,7 +1591,7 @@
    "start": "2026-12-07T07:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1600,7 +1600,7 @@
    "start": "2026-12-07T07:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1609,7 +1609,7 @@
    "start": "2026-12-07T07:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1618,7 +1618,7 @@
    "start": "2026-12-07T07:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1627,7 +1627,7 @@
    "start": "2026-12-07T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1636,7 +1636,7 @@
    "start": "2026-12-07T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1645,7 +1645,7 @@
    "start": "2026-12-07T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1654,7 +1654,7 @@
    "start": "2026-12-07T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1663,7 +1663,7 @@
    "start": "2026-12-07T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1672,7 +1672,7 @@
    "start": "2026-12-07T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1681,7 +1681,7 @@
    "start": "2026-12-07T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1690,7 +1690,7 @@
    "start": "2026-12-07T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1699,7 +1699,7 @@
    "start": "2026-12-07T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1708,7 +1708,7 @@
    "start": "2026-12-07T10:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1717,7 +1717,7 @@
    "start": "2026-12-07T10:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1726,7 +1726,7 @@
    "start": "2026-12-07T10:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1735,7 +1735,7 @@
    "start": "2026-12-07T11:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1744,7 +1744,7 @@
    "start": "2026-12-07T11:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1753,7 +1753,7 @@
    "start": "2026-12-07T11:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1762,7 +1762,7 @@
    "start": "2026-12-07T11:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1771,7 +1771,7 @@
    "start": "2026-12-07T12:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1780,7 +1780,7 @@
    "start": "2026-12-07T12:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1789,7 +1789,7 @@
    "start": "2026-12-07T12:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1798,7 +1798,7 @@
    "start": "2026-12-07T12:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1807,7 +1807,7 @@
    "start": "2026-12-07T12:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1825,7 +1825,7 @@
    "start": "2026-12-07T13:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1834,7 +1834,7 @@
    "start": "2026-12-07T13:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1843,7 +1843,7 @@
    "start": "2026-12-07T13:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1852,7 +1852,7 @@
    "start": "2026-12-07T13:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1861,7 +1861,7 @@
    "start": "2026-12-07T13:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1879,7 +1879,7 @@
    "start": "2026-12-07T14:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1888,7 +1888,7 @@
    "start": "2026-12-07T14:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1897,7 +1897,7 @@
    "start": "2026-12-07T14:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1906,7 +1906,7 @@
    "start": "2026-12-07T14:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1915,7 +1915,7 @@
    "start": "2026-12-07T14:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1924,7 +1924,7 @@
    "start": "2026-12-07T15:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1933,7 +1933,7 @@
    "start": "2026-12-07T15:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1942,7 +1942,7 @@
    "start": "2026-12-07T15:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1951,7 +1951,7 @@
    "start": "2026-12-07T16:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -1960,7 +1960,7 @@
    "start": "2026-12-07T21:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1969,7 +1969,7 @@
    "start": "2026-12-07T22:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1978,7 +1978,7 @@
    "start": "2026-12-07T22:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1987,7 +1987,7 @@
    "start": "2026-12-07T22:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1996,7 +1996,7 @@
    "start": "2026-12-07T22:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2005,7 +2005,7 @@
    "start": "2026-12-07T22:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2014,7 +2014,7 @@
    "start": "2026-12-07T23:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2023,7 +2023,7 @@
    "start": "2026-12-07T23:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2032,7 +2032,7 @@
    "start": "2026-12-07T23:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2041,7 +2041,7 @@
    "start": "2026-12-07T23:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2050,7 +2050,7 @@
    "start": "2026-12-07T23:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2059,7 +2059,7 @@
    "start": "2026-12-08T00:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2068,7 +2068,7 @@
    "start": "2026-12-08T00:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2077,7 +2077,7 @@
    "start": "2026-12-08T00:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2086,7 +2086,7 @@
    "start": "2026-12-08T00:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2095,7 +2095,7 @@
    "start": "2026-12-08T00:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2428,7 +2428,7 @@
    "start": "2026-12-30T08:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2437,7 +2437,7 @@
    "start": "2026-12-30T09:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2446,7 +2446,7 @@
    "start": "2026-12-30T09:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2455,7 +2455,7 @@
    "start": "2026-12-30T10:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2464,7 +2464,7 @@
    "start": "2026-12-30T10:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2473,7 +2473,7 @@
    "start": "2026-12-30T11:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2482,7 +2482,7 @@
    "start": "2026-12-30T11:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2491,7 +2491,7 @@
    "start": "2026-12-30T12:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2500,7 +2500,7 @@
    "start": "2026-12-30T12:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2509,7 +2509,7 @@
    "start": "2026-12-30T13:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2518,7 +2518,7 @@
    "start": "2026-12-30T13:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2527,7 +2527,7 @@
    "start": "2026-12-30T14:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2536,7 +2536,7 @@
    "start": "2026-12-30T14:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2545,7 +2545,7 @@
    "start": "2026-12-30T15:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2554,7 +2554,7 @@
    "start": "2026-12-30T15:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2563,7 +2563,7 @@
    "start": "2026-12-30T16:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -2572,7 +2572,7 @@
    "start": "2026-12-30T21:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -2581,7 +2581,7 @@
    "start": "2026-12-30T22:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   }
  ]
