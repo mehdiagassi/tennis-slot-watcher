@@ -20,7 +20,8 @@
    "open_from": "06:00",
    "open_until": "01:00",
    "slot_minutes": 60,
-   "courts": []
+   "courts": [],
+   "icon": "🥎"
   },
   {
    "name": "TiB 1848",
@@ -30,7 +31,9 @@
    "sport": "tennis",
    "days_ahead": 28,
    "max_days_ahead": 30,
-   "courts": []
+   "courts": [],
+   "short_name": "TiB",
+   "icon": "🎾"
   }
  ],
  "email": {

@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Berlin")
 UA = "Mozilla/5.0 (tennis-slot-watcher; personal use)"
-DE_DAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 def http_get(url, json_mode=False):
@@ -70,6 +70,16 @@ def free_starts(busy, start, end, step, grid=30):
     return out
 
 
+def surface_label(info):
+    """'Traglufthalle (Sandplatz)' -> 'Sand', 'Feste Halle (Hardcourt)' -> 'Hard', 'Indoor (Carpet)' -> 'Carpet'."""
+    i = (info or "").lower()
+    for words, label in ((("sand", "clay", "asche"), "Sand"), (("hard",), "Hard"),
+                         (("teppich", "carpet", "granulat"), "Carpet"), (("rasen", "grass"), "Grass")):
+        if any(w in i for w in words):
+            return label
+    return ""
+
+
 def club_days(club, now):
     """The days this club is checked: today plus `days_ahead` days."""
     return [now.date() + timedelta(days=i) for i in range(int(club.get("days_ahead", 5)) + 1)]
@@ -117,6 +127,7 @@ def ebusy_free_slots(club, now, days):
                 if begin <= now:
                     continue
                 slots.append({"club": club["name"], "court": c["name"], "start": begin,
+                              "surface": surface_label(c["info"]),
                               "minutes": step, "url": ebusy_booking_url(club, d)})
     return slots, [{"name": c["name"], "info": c["info"]} for c in courts.values()]
 
@@ -153,6 +164,7 @@ def gotcourts_free_slots(club, now, days):
                 if begin <= now:
                     continue
                 slots.append({"club": club["name"], "court": name, "start": begin,
+                              "surface": surface_label(courts[c["courtId"]]["info"]),
                               "minutes": int((end - begin).total_seconds() // 60),
                               "url": gotcourts_booking_url(club, d)})
     if not courts:
@@ -196,7 +208,7 @@ def key(s):
 def fmt(s):
     st = s["start"]
     en = st + timedelta(minutes=s["minutes"])
-    return f"{DE_DAYS[st.weekday()]} {st:%d.%m.} {st:%H:%M}–{en:%H:%M}  {s['court']}"
+    return f"{DAYS[st.weekday()]} {st.day}.{st.month} {st:%H:%M}–{en:%H:%M}  {s['court']}"
 
 
 def group_text(slots):
@@ -211,18 +223,39 @@ def group_text(slots):
 
 # ---------- notifications ----------
 def send_push(title, body, click_url=None):
-    """Push notification via ntfy (https://ntfy.sh). Topic comes from NTFY_TOPIC."""
+    """Push notification via ntfy (https://ntfy.sh). Topic comes from NTFY_TOPIC.
+
+    Sent as JSON so emoji and other UTF-8 text in the title arrive intact.
+    """
     server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
-    data = body.encode("utf-8")
-    if len(data) > 3900:  # ntfy message limit is 4096 bytes
-        data = data[:3850].decode("utf-8", "ignore").rsplit("\n", 1)[0].encode() + "\n… (more)".encode()
-    headers = {"Title": title.encode("utf-8").decode("latin-1"), "Tags": "tennis", "Priority": "high"}
+    msg = {"topic": os.environ["NTFY_TOPIC"], "title": title, "message": body[:3800], "priority": 4}
     if click_url:
-        headers["Click"] = click_url
-    req = urllib.request.Request(f"{server}/{urllib.parse.quote(os.environ['NTFY_TOPIC'])}",
-                                 data=data, headers=headers, method="POST")
+        msg["click"] = click_url
+    req = urllib.request.Request(server, data=json.dumps(msg).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         r.read()
+
+
+def push_lines(slots, limit=8):
+    """'Fri 4.12 · 7h Hard', one line per start time and surface, '×2' for several courts."""
+    groups = {}
+    for s in sorted(slots, key=lambda s: s["start"]):
+        groups.setdefault((s["start"], s.get("surface", "")), []).append(s)
+    lines = []
+    for (st, surface), same in groups.items():
+        d = sheet_day(st)
+        t = f"{st.hour}h" if st.minute == 0 else f"{st.hour}:{st.minute:02d}"
+        line = f"{DAYS[d.weekday()]} {d.day}.{d.month} · {t}" + (f" {surface}" if surface else "")
+        lines.append(line + (f" ×{len(same)}" if len(same) > 1 else ""))
+    if len(lines) > limit:
+        lines = lines[:limit] + [f"+ {len(lines) - limit} more"]
+    return "\n".join(lines)
+
+
+def push_title(club, n):
+    name = club.get("short_name") or club["name"]
+    return f"{club.get('icon', '🎾')} {name} · {n} new slot{'' if n == 1 else 's'}"
 
 
 def send_email(subject, body, to):
@@ -240,10 +273,13 @@ def notify(cfg, new, current, errors):
     subject = f"{len(new)} new tennis slot(s) - " + ", ".join(sorted({s['club'] for s in new}))
     sent = False
     if os.environ.get("NTFY_TOPIC"):
-        first = sorted(new, key=lambda s: s["start"])[0]
-        send_push(subject, group_text(new), first["url"])
+        for club in cfg["clubs"]:  # one notification per club
+            mine = [s for s in new if s["club"] == club["name"]]
+            if mine:
+                first = min(mine, key=lambda s: s["start"])
+                send_push(push_title(club, len(mine)), push_lines(mine), first["url"])
+                print(f"pushed {len(mine)} new slot(s) for {club['name']}")
         sent = True
-        print(f"pushed {len(new)} new slot(s)")
     if os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD"):
         parts = [f"{len(new)} new free slot(s):\n", group_text(new)]
         if cfg.get("email", {}).get("include_all_free", True):
