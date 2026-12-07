@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-07T19:30:43+01:00",
- "updated": "2026-12-07T19:30:43+01:00",
+ "checked": "2026-12-07T19:54:51+01:00",
+ "updated": "2026-12-07T19:54:51+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -1921,15 +1921,6 @@
   {
    "club": "TiB 1848",
    "court": "Platz 2",
-   "start": "2026-12-28T08:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 2",
    "start": "2026-12-28T21:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
@@ -1984,15 +1975,6 @@
   {
    "club": "TiB 1848",
    "court": "Platz 1",
-   "start": "2026-12-30T09:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 2",
    "start": "2026-12-30T09:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
