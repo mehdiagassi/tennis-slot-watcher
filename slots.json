@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-07T20:33:38+01:00",
- "updated": "2026-12-07T20:33:38+01:00",
+ "checked": "2026-12-07T21:00:51+01:00",
+ "updated": "2026-12-07T21:00:51+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -46,15 +46,6 @@
   }
  },
  "free": [
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 13",
-   "start": "2026-12-07T21:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/07/2026",
-   "new": false,
-   "alert": false
-  },
   {
    "club": "Treptower Teufel",
    "court": "Platz 1",
@@ -1857,15 +1848,6 @@
   },
   {
    "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-16T20:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
    "court": "Platz 2",
    "start": "2026-12-18T08:00+01:00",
    "minutes": 60,
@@ -1884,38 +1866,11 @@
   },
   {
    "club": "TiB 1848",
-   "court": "Platz 2",
-   "start": "2026-12-22T21:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
    "court": "Platz 1",
    "start": "2026-12-22T22:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 2",
-   "start": "2026-12-22T22:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-23T20:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
    "alert": false
   },
   {
@@ -1939,6 +1894,15 @@
   {
    "club": "TiB 1848",
    "court": "Platz 2",
+   "start": "2026-12-28T08:00+01:00",
+   "minutes": 60,
+   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
+   "new": true,
+   "alert": false
+  },
+  {
+   "club": "TiB 1848",
+   "court": "Platz 2",
    "start": "2026-12-28T21:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
@@ -1956,25 +1920,7 @@
   },
   {
    "club": "TiB 1848",
-   "court": "Platz 2",
-   "start": "2026-12-29T21:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
    "court": "Platz 1",
-   "start": "2026-12-29T22:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 2",
    "start": "2026-12-29T22:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
@@ -2010,35 +1956,8 @@
   },
   {
    "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-30T21:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-30T22:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
    "court": "Platz 2",
    "start": "2026-12-31T08:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-31T09:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
