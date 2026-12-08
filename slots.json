@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-08T20:30:42+01:00",
- "updated": "2026-12-08T20:30:42+01:00",
+ "checked": "2026-12-08T21:00:49+01:00",
+ "updated": "2026-12-08T21:00:49+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -295,7 +295,7 @@
    "start": "2026-12-09T12:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -616,15 +616,6 @@
   {
    "club": "Treptower Teufel",
    "court": "Platz 1",
-   "start": "2026-12-10T08:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/10/2026",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 11",
    "start": "2026-12-10T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/10/2026",
@@ -1961,6 +1952,24 @@
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
+   "alert": true
+  },
+  {
+   "club": "TiB 1848",
+   "court": "Platz 1",
+   "start": "2027-01-02T18:00+01:00",
+   "minutes": 60,
+   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
+   "new": true,
+   "alert": true
+  },
+  {
+   "club": "TiB 1848",
+   "court": "Platz 1",
+   "start": "2027-01-02T19:00+01:00",
+   "minutes": 60,
+   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
+   "new": true,
    "alert": true
   },
   {
