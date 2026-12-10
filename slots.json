@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-10T16:30:44+01:00",
- "updated": "2026-12-10T16:30:44+01:00",
+ "checked": "2026-12-10T17:00:52+01:00",
+ "updated": "2026-12-10T17:00:52+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -255,6 +255,15 @@
   },
   {
    "club": "Treptower Teufel",
+   "court": "Platz 2",
+   "start": "2026-12-11T07:00+01:00",
+   "minutes": 60,
+   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/11/2026",
+   "new": true,
+   "alert": false
+  },
+  {
+   "club": "Treptower Teufel",
    "court": "Platz 1",
    "start": "2026-12-11T08:00+01:00",
    "minutes": 60,
@@ -305,6 +314,15 @@
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
+   "alert": false
+  },
+  {
+   "club": "TiB 1848",
+   "court": "Platz 2",
+   "start": "2026-12-11T22:00+01:00",
+   "minutes": 60,
+   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
+   "new": true,
    "alert": false
   },
   {
@@ -1874,15 +1892,6 @@
    "alert": false
   },
   {
-   "club": "TiB 1848",
-   "court": "Platz 2",
-   "start": "2026-12-15T22:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
    "club": "Treptower Teufel",
    "court": "Platz 1",
    "start": "2026-12-15T22:00+01:00",
@@ -2037,26 +2046,8 @@
   },
   {
    "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-22T22:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
    "court": "Platz 2",
    "start": "2026-12-24T08:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-27T21:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
