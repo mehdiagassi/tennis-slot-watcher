@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-19T11:00:53+01:00",
- "updated": "2026-12-19T11:00:53+01:00",
+ "checked": "2026-12-19T11:31:02+01:00",
+ "updated": "2026-12-19T11:31:02+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -331,7 +331,7 @@
    "start": "2026-12-20T20:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/20/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -358,7 +358,7 @@
    "start": "2026-12-20T21:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/20/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -403,7 +403,7 @@
    "start": "2026-12-20T22:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/20/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -448,7 +448,7 @@
    "start": "2026-12-20T23:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/20/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -493,7 +493,7 @@
    "start": "2026-12-21T00:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/20/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1186,15 +1186,6 @@
    "start": "2026-12-22T11:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/22/2026",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2026-12-22T12:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
    "alert": false
   },
@@ -2808,15 +2799,6 @@
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
    "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2027-01-02T15:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
-   "alert": true
   },
   {
    "club": "TiB 1848",
