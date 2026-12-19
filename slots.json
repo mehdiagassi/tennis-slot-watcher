@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-19T19:00:52+01:00",
- "updated": "2026-12-19T19:00:52+01:00",
+ "checked": "2026-12-19T19:03:16+01:00",
+ "updated": "2026-12-19T19:03:16+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -817,7 +817,7 @@
    "start": "2026-12-21T19:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
