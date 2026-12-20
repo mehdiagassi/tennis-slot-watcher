@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-20T14:01:02+01:00",
- "updated": "2026-12-20T14:01:02+01:00",
+ "checked": "2026-12-20T14:30:51+01:00",
+ "updated": "2026-12-20T14:30:51+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -443,6 +443,15 @@
    "alert": false
   },
   {
+   "club": "TiB 1848",
+   "court": "Platz 2",
+   "start": "2026-12-21T13:00+01:00",
+   "minutes": 60,
+   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
+   "new": true,
+   "alert": false
+  },
+  {
    "club": "Treptower Teufel",
    "court": "Platz 11",
    "start": "2026-12-21T13:30+01:00",
@@ -831,25 +840,7 @@
   },
   {
    "club": "Treptower Teufel",
-   "court": "Platz 13",
-   "start": "2026-12-22T11:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/22/2026",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
    "court": "Platz 12",
-   "start": "2026-12-22T12:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/22/2026",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 13",
    "start": "2026-12-22T12:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/22/2026",
@@ -2875,10 +2866,10 @@
   {
    "club": "TiB 1848",
    "court": "Platz 1",
-   "start": "2026-12-29T22:00+01:00",
+   "start": "2026-12-29T08:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": false,
+   "new": true,
    "alert": false
   },
   {
