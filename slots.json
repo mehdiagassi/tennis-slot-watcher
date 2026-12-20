@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-20T15:30:59+01:00",
- "updated": "2026-12-20T15:30:59+01:00",
+ "checked": "2026-12-20T16:00:56+01:00",
+ "updated": "2026-12-20T16:00:56+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -46,15 +46,6 @@
   }
  },
  "free": [
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 12",
-   "start": "2026-12-20T16:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/20/2026",
-   "new": false,
-   "alert": true
-  },
   {
    "club": "TiB 1848",
    "court": "Platz 1",
