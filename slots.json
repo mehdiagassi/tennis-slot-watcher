@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-23T08:01:14+01:00",
- "updated": "2026-12-23T08:01:14+01:00",
+ "checked": "2026-12-23T08:30:49+01:00",
+ "updated": "2026-12-23T08:30:49+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -593,6 +593,15 @@
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/24/2026",
    "new": false,
+   "alert": false
+  },
+  {
+   "club": "Treptower Teufel",
+   "court": "Platz 13",
+   "start": "2026-12-24T10:00+01:00",
+   "minutes": 60,
+   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/24/2026",
+   "new": true,
    "alert": false
   },
   {
