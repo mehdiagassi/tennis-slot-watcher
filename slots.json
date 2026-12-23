@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-23T18:00:59+01:00",
- "updated": "2026-12-23T18:00:59+01:00",
+ "checked": "2026-12-23T18:31:06+01:00",
+ "updated": "2026-12-23T18:31:06+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -46,24 +46,6 @@
   }
  },
  "free": [
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 1",
-   "start": "2026-12-23T18:30+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/23/2026",
-   "new": false,
-   "alert": true
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 1",
-   "start": "2026-12-23T19:30+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/23/2026",
-   "new": false,
-   "alert": true
-  },
   {
    "club": "Treptower Teufel",
    "court": "Platz 12",
