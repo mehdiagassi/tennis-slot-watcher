@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-24T18:30:51+01:00",
- "updated": "2026-12-24T18:30:51+01:00",
+ "checked": "2026-12-24T19:00:57+01:00",
+ "updated": "2026-12-24T19:00:57+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -1024,7 +1024,7 @@
    "start": "2026-12-26T17:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -1069,6 +1069,15 @@
    "start": "2026-12-26T18:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
+   "new": false,
+   "alert": true
+  },
+  {
+   "club": "TiB 1848",
+   "court": "Platz 1",
+   "start": "2026-12-26T19:00+01:00",
+   "minutes": 60,
+   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": true,
    "alert": true
   },
@@ -1114,7 +1123,7 @@
    "start": "2026-12-26T19:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -1159,7 +1168,7 @@
    "start": "2026-12-26T20:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1204,7 +1213,7 @@
    "start": "2026-12-26T21:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1249,7 +1258,7 @@
    "start": "2026-12-26T22:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -1294,7 +1303,7 @@
    "start": "2026-12-26T23:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/26/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
