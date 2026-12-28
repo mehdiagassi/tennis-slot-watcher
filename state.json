@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T16:01:11.053219+01:00",
+ "checked": "2026-12-28T16:30:53.798724+01:00",
  "free": [
   "TiB 1848|Platz 1|2027-01-04T08:00:00+01:00",
   "TiB 1848|Platz 1|2027-01-06T09:00:00+01:00",
@@ -47,7 +47,6 @@
   "TiB 1848|Platz 1|2027-01-25T17:00:00+01:00",
   "TiB 1848|Platz 2|2026-12-29T20:00:00+01:00",
   "TiB 1848|Platz 2|2026-12-29T22:00:00+01:00",
-  "TiB 1848|Platz 2|2027-01-03T14:00:00+01:00",
   "TiB 1848|Platz 2|2027-01-04T08:00:00+01:00",
   "TiB 1848|Platz 2|2027-01-04T09:00:00+01:00",
   "TiB 1848|Platz 2|2027-01-06T09:00:00+01:00",
@@ -264,7 +263,6 @@
   "Treptower Teufel|Platz 1|2027-01-02T22:00:00+01:00",
   "Treptower Teufel|Platz 1|2027-01-02T23:00:00+01:00",
   "Treptower Teufel|Platz 1|2027-01-03T00:00:00+01:00",
-  "Treptower Teufel|Platz 2|2026-12-28T16:30:00+01:00",
   "Treptower Teufel|Platz 2|2026-12-28T17:30:00+01:00",
   "Treptower Teufel|Platz 2|2026-12-28T18:30:00+01:00",
   "Treptower Teufel|Platz 2|2026-12-28T22:00:00+01:00",
@@ -318,14 +316,13 @@
   "Treptower Teufel|Platz 2|2027-01-02T06:00:00+01:00",
   "Treptower Teufel|Platz 2|2027-01-02T07:00:00+01:00",
   "Treptower Teufel|Platz 2|2027-01-02T10:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T15:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T16:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T17:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T18:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T19:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T20:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T21:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T22:30:00+01:00",
-  "Treptower Teufel|Platz 2|2027-01-02T23:30:00+01:00"
+  "Treptower Teufel|Platz 2|2027-01-02T17:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-02T18:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-02T19:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-02T20:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-02T21:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-02T22:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-02T23:00:00+01:00",
+  "Treptower Teufel|Platz 2|2027-01-03T00:00:00+01:00"
  ]
 }
