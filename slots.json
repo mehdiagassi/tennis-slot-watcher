@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-29T11:23:44+01:00",
- "updated": "2026-12-29T11:23:44+01:00",
+ "checked": "2026-12-29T11:30:49+01:00",
+ "updated": "2026-12-29T11:30:49+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -772,7 +772,7 @@
    "start": "2026-12-31T14:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/31/2026",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
