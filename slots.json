@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-30T08:30:50+01:00",
- "updated": "2026-12-30T08:30:50+01:00",
+ "checked": "2026-12-30T09:01:04+01:00",
+ "updated": "2026-12-30T09:01:04+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -46,15 +46,6 @@
   }
  },
  "free": [
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 11",
-   "start": "2026-12-30T09:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=12/30/2026",
-   "new": false,
-   "alert": false
-  },
   {
    "club": "Treptower Teufel",
    "court": "Platz 1",
@@ -1300,10 +1291,19 @@
   {
    "club": "Treptower Teufel",
    "court": "Platz 2",
-   "start": "2027-01-02T10:30+01:00",
+   "start": "2027-01-02T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/02/2027",
-   "new": false,
+   "new": true,
+   "alert": false
+  },
+  {
+   "club": "Treptower Teufel",
+   "court": "Platz 2",
+   "start": "2027-01-02T10:00+01:00",
+   "minutes": 60,
+   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/02/2027",
+   "new": true,
    "alert": false
   },
   {
