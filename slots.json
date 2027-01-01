@@ -1,6 +1,6 @@
 {
- "checked": "2027-01-01T10:30:46+01:00",
- "updated": "2027-01-01T10:30:46+01:00",
+ "checked": "2027-01-01T11:00:54+01:00",
+ "updated": "2027-01-01T11:00:54+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -46,42 +46,6 @@
   }
  },
  "free": [
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 11",
-   "start": "2027-01-01T11:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 12",
-   "start": "2027-01-01T11:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 13",
-   "start": "2027-01-01T11:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 2",
-   "start": "2027-01-01T11:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": false,
-   "alert": false
-  },
   {
    "club": "Treptower Teufel",
    "court": "Platz 1",
@@ -444,12 +408,30 @@
   },
   {
    "club": "Treptower Teufel",
+   "court": "Platz 1",
+   "start": "2027-01-02T11:00+01:00",
+   "minutes": 60,
+   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/02/2027",
+   "new": true,
+   "alert": false
+  },
+  {
+   "club": "Treptower Teufel",
    "court": "Platz 11",
    "start": "2027-01-02T11:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/02/2027",
    "new": false,
    "alert": false
+  },
+  {
+   "club": "Treptower Teufel",
+   "court": "Platz 1",
+   "start": "2027-01-02T12:00+01:00",
+   "minutes": 60,
+   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/02/2027",
+   "new": true,
+   "alert": true
   },
   {
    "club": "Treptower Teufel",
@@ -1078,15 +1060,6 @@
    "start": "2027-01-04T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/04/2027",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 2",
-   "start": "2027-01-04T10:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
    "alert": false
   },
@@ -2176,15 +2149,6 @@
    "start": "2027-01-06T08:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/06/2027",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 2",
-   "start": "2027-01-06T09:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
    "alert": false
   },
