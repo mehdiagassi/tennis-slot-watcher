@@ -1,6 +1,6 @@
 {
- "checked": "2027-01-01T12:00:58+01:00",
- "updated": "2027-01-01T12:00:58+01:00",
+ "checked": "2027-01-01T12:30:48+01:00",
+ "updated": "2027-01-01T12:30:48+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -115,7 +115,7 @@
    "start": "2027-01-01T15:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
@@ -124,7 +124,7 @@
    "start": "2027-01-01T16:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -133,7 +133,7 @@
    "start": "2027-01-01T17:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -142,7 +142,7 @@
    "start": "2027-01-01T18:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/01/2027",
-   "new": true,
+   "new": false,
    "alert": true
   },
   {
@@ -698,15 +698,6 @@
    "club": "Treptower Teufel",
    "court": "Platz 13",
    "start": "2027-01-03T08:00+01:00",
-   "minutes": 60,
-   "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/03/2027",
-   "new": false,
-   "alert": false
-  },
-  {
-   "club": "Treptower Teufel",
-   "court": "Platz 12",
-   "start": "2027-01-03T09:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/03/2027",
    "new": false,
@@ -1339,15 +1330,6 @@
    "start": "2027-01-04T16:00+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/04/2027",
-   "new": false,
-   "alert": true
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2027-01-04T17:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
    "new": false,
    "alert": true
   },
