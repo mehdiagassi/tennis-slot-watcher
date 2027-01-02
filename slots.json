@@ -1,6 +1,6 @@
 {
- "checked": "2027-01-02T15:30:46+01:00",
- "updated": "2027-01-02T15:30:46+01:00",
+ "checked": "2027-01-02T15:45:02+01:00",
+ "updated": "2027-01-02T15:45:02+01:00",
  "paused": false,
  "errors": [],
  "clubs": {
@@ -295,17 +295,8 @@
    "start": "2027-01-03T15:00+01:00",
    "minutes": 60,
    "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
+   "new": false,
    "alert": true
-  },
-  {
-   "club": "TiB 1848",
-   "court": "Platz 1",
-   "start": "2027-01-03T20:00+01:00",
-   "minutes": 60,
-   "url": "https://apps.gotcourts.com/newplayer/club/clb_11e95b71ddccfd4fbfac02148f89a57c",
-   "new": true,
-   "alert": false
   },
   {
    "club": "Treptower Teufel",
@@ -1357,7 +1348,7 @@
    "start": "2027-01-05T14:30+01:00",
    "minutes": 60,
    "url": "https://treptower-teufel.ebusy.de/lite-module/1?selectedDate=01/05/2027",
-   "new": true,
+   "new": false,
    "alert": false
   },
   {
